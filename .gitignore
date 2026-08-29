@@ -1,0 +1,105 @@
+# ==============================================================================
+# Python & Environment
+# ==============================================================================
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# ==============================================================================
+# Environment Variables, Secrets & Configuration
+# ==============================================================================
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+*.cert
+*.crt
+
+# ==============================================================================
+# Databases, Migrations & Storage
+# ==============================================================================
+*.sqlite3
+*.db
+*.sqlite
+# Alembic version files if locally generated test dumps
+alembic.log
+dump.rdb
+
+# ==============================================================================
+# Testing, Coverage & Quality Tools
+# ==============================================================================
+.pytest_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# ==============================================================================
+# Docker & Containers
+# ==============================================================================
+.dockerignore.bak
+docker-compose.override.yml
+
+# ==============================================================================
+# IDEs, Editors & OS Files
+# ==============================================================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+ehthumbs.db
+[Dd]esktop.ini
+
+# VS Code & JetBrains
+.vscode/
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.sublime-workspace
+*.swp
+*.swo
+*~
