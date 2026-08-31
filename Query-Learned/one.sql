@@ -49,3 +49,8 @@ INSERT INTO products (id,"Product_Name","Product_Price","Inventory") VALUES (17,
 
 DELETE FROM products WHERE id = 1;
 DELETE FROM products WHERE id = 1 RETURNING *;
+
+
+-- UPDATE
+
+UPDATE products SET "Product_Name" = 'TV One',"Product_Price" = 90000 WHERE id = 10 RETURNING *;
