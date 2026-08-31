@@ -37,4 +37,15 @@ SELECT * FROM products WHERE "Product_Price" > 20 LIMIT 5 OFFSET 2;
 
 -- Inserting DATA using Queries - Single Quote for Value , Double to Inserting on that column if u have used the Capital Letters.
 
+-- And if u want to insert more rows just add , () Start Writing Values
+
 INSERT INTO products (id,"Product_Name","Product_Price","Inventory") VALUES (17,'Tortilla',100,10)
+-- here it will return the INSERT 0 1 but we want whole column we can write this : 
+INSERT INTO products (id,"Product_Name","Product_Price","Inventory") VALUES (17,'Tortilla',100,10) RETURNING *;
+-- Also we can remove * and type what output we exactly want
+
+
+-- Delete from table
+
+DELETE FROM products WHERE id = 1;
+DELETE FROM products WHERE id = 1 RETURNING *;
