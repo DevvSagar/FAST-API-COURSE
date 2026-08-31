@@ -2,7 +2,9 @@ from fastapi import FastAPI , HTTPException , status , Response
 from pydantic import BaseModel
 from typing import Optional 
 from random import randrange
-
+import psycopg2
+from psycopg2.extras import RealDictCursor
+import time
 
 app = FastAPI()
 
@@ -13,6 +15,26 @@ class Post(BaseModel):
     content : str
     published : bool = True
     rating : Optional[int] = None
+
+
+while True:
+    try:
+        conn = psycopg2.connect(
+            host="localhost",
+            database="FAST-API",
+            user="postgres",
+            password="data_99180",
+            cursor_factory=RealDictCursor
+        )
+        cursor = conn.cursor()
+        print("Database Connected Sucessfully.")
+        break
+    except Exception as error:
+        print("Connection Failed")
+        print("Error was : ", error)
+        time.sleep(2)
+
+
 
 
 posts = [{"title": "post - 1" , "content": "post 1 ka content" , "id":0},{"title": "post - 2" , "content": "post 2 ka content" , "id": 1}]
@@ -38,7 +60,10 @@ def root():
 
 @app.get("/posts")
 def get_posts():
-    return {"Message": posts}
+    cursor.execute(""" SELECT * FROM posts """)
+    post = cursor.fetchall()
+    print(post)
+    return {"Message": post}
 
 @app.post("/posts",status_code=status.HTTP_201_CREATED)
 def create_post(post: Post):
