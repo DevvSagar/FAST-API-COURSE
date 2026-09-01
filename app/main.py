@@ -14,7 +14,6 @@ class Post(BaseModel):
     title : str
     content : str
     published : bool = True
-    rating : Optional[int] = None
 
 
 while True:
@@ -35,22 +34,7 @@ while True:
         time.sleep(2)
 
 
-
-
-posts = [{"title": "post - 1" , "content": "post 1 ka content" , "id":0},{"title": "post - 2" , "content": "post 2 ka content" , "id": 1}]
-
-
-
-
-def findPost(id):
-    for p in posts:
-        if p["id"] == id:
-            return p
         
-def delete_posts(id):
-    for i,p in enumerate(posts):
-        if p["id"] == id:
-            return i
 
 @app.get("/")
 def root():
@@ -65,53 +49,54 @@ def get_posts():
     print(post)
     return {"Message": post}
 
+
+
 @app.post("/posts",status_code=status.HTTP_201_CREATED)
 def create_post(post: Post):
-    post_dict = post.dict()
-    post_dict["id"] = randrange(0,10000)
-    posts.append(post_dict)
-    return {"Post" : post_dict}
+    # sort of protecting sql injection here : %s
+    cursor.execute("""INSERT INTO posts (title,content,published) VALUES (%s,%s,%s) RETURNING *""",(post.title,post.content,post.published))
+    new_post = cursor.fetchone()
+    conn.commit()
+    return {"Post" : new_post}
 
 
 
-@app.get("/post/latest")
-def get_latest_post():
-    post = posts[len(posts)-1]
-    return{"Post":post}
+# @app.get("/post/latest")
+# def get_latest_post():
+#     post = posts[len(posts)-1]
+#     return{"Post":post}
 
 
 @app.get("/post/{id}") #path parameter
 def get_post(id: int):
-    post = findPost(id)
+    cursor.execute(""" SELECT * FROM posts WHERE id = %s""",(id,))
+    post = cursor.fetchone()
     if not post:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail=f"Post id {id} dosen't Exists !!")
-    return {"Message" : f"here is you post : {post}"}
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="Post not Found !!")
+    return {"Message" : post}
 
 
 @app.delete("/post/{id}",status_code=status.HTTP_204_NO_CONTENT)
 def delete_post(id : int):
-    index = delete_posts(id)
-    if index is None:
+    cursor.execute("""DELETE FROM posts WHERE id = %s RETURNING *""",(id,))
+    post = cursor.fetchone()
+    if not post:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail=f"Post id {id} doesn't exist!"
         )
-    posts.pop(index)
+    conn.commit()
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
 @app.put("/post/{id}")
 def update_post(id : int , post:Post):
-    index = delete_posts(id)
-    if index is None:
+    cursor.execute("""UPDATE posts SET title = %s , content = %s , published = %s WHERE id = %s RETURNING *""",(post.title,post.content,post.published,id,))
+    updated_post = cursor.fetchone()
+    if updated_post is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail=f"Post id {id} doesn't exist!"
         )
-
-    posts_dict = post.dict()
-    posts_dict["id"] = id
-    posts[index] = posts_dict
-
-
-    return {"Message" : "Post Updated."}
+    conn.commit()
+    return {"Message" : updated_post}
